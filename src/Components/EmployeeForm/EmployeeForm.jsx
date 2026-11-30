@@ -8,10 +8,12 @@ import useAxios from "../../Hooks/useAxios";
 import { FaTrash } from "react-icons/fa";
 import Swal from "sweetalert2";
 import { Link, useNavigate } from "react-router";
+import { addMonths } from "date-fns";
 
 const EmployeeForm = () => {
     const { register, handleSubmit, control, reset, formState: { errors }, watch, setValue } = useForm({
         defaultValues: {
+            confirmation_date: new Date(),
             experience: [
                 {
                     organization_name: "",
@@ -28,8 +30,9 @@ const EmployeeForm = () => {
                     passing_year: "",
                     result: ""
                 }
-            ]
-        }
+            ],
+        },
+
     })
     const { fields, append, remove } = useFieldArray(
         { control, name: "education" }
@@ -57,6 +60,7 @@ const EmployeeForm = () => {
 
     const sameAsPerma = watch("sameAsPerma")
     const [selectedDate, setSelectedDate] = useState(new Date());
+    const [conDate, setCondate] = useState(new Date())
     const [districts, setDistricts] = useState([])
     const [upazilla, setUpazilla] = useState([])
     const [step, setStep] = useState(1)
@@ -114,6 +118,8 @@ const EmployeeForm = () => {
             employee_email: data.employee_email,
             employee_joined_date: selectedDate.toISOString().split("T")[0],
             employee_status: data.employee_status,
+            probation_period: data.probation_period,
+            confirmation_date: conDate.toISOString().split("T")[0],
             permanent_village: data.permanent_village,
             permanent_division: data.permanent_division,
             permanent_district: data.permanent_district,
@@ -146,6 +152,16 @@ const EmployeeForm = () => {
             })
     }
 
+    const probationPeriod = watch("probation_period");
+
+    useEffect(() => {
+        const months = parseInt(probationPeriod); // "" -> NaN
+        const date = months ? addMonths(selectedDate, months) : selectedDate;
+
+        setCondate(date);
+        setValue("confirmation_date", date);
+    }, [probationPeriod, selectedDate, setValue]);
+
     return (
         <form onSubmit={handleSubmit(handleAddEmployee)}>
             <div className="flex justify-between items-center mx-5 bg-gray-300 py-1.5 px-2 rounded-xl">
@@ -158,10 +174,10 @@ const EmployeeForm = () => {
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-5 gap-5 mx-5 my-5">
-                <button type="button" onClick={() => setStep(1)} className={step === 1 ? "btn btn-success active:bg-green-900": "btn"}>Employment (1)</button>
-                <button type="button" onClick={() => setStep(2)} className={step === 2 ? "btn btn-success active:bg-green-900": "btn"}>Personal Details (2)</button>
-                <button type="button" onClick={() => setStep(3)} className={step === 3 ? "btn btn-success active:bg-green-900": "btn"}>Educational Qualification (3)</button>
-                <button type="button" onClick={() => setStep(4)} className={step === 4 ? "btn btn-success active:bg-green-900": "btn"}>Job Experience (4)</button>
+                <button type="button" onClick={() => setStep(1)} className={step === 1 ? "btn btn-success active:bg-green-900" : "btn"}>Employment (1)</button>
+                <button type="button" onClick={() => setStep(2)} className={step === 2 ? "btn btn-success active:bg-green-900" : "btn"}>Personal Details (2)</button>
+                <button type="button" onClick={() => setStep(3)} className={step === 3 ? "btn btn-success active:bg-green-900" : "btn"}>Educational Qualification (3)</button>
+                <button type="button" onClick={() => setStep(4)} className={step === 4 ? "btn btn-success active:bg-green-900" : "btn"}>Job Experience (4)</button>
             </div>
 
             <div className={step === 1 ? "block" : "hidden"}>
@@ -197,7 +213,7 @@ const EmployeeForm = () => {
                         </div>
                         <div className="flex flex-col gap-2">
                             <label className="label">Upload Employee Photo </label>
-                            <input type="file" accept="image/*" className="file-input file-input-ghost" {...register("employee_photo")} />
+                            <input type="file" accept="image/*" className="file-input" {...register("employee_photo")} />
 
                         </div>
                         <div className="flex flex-col gap-2">
@@ -224,7 +240,7 @@ const EmployeeForm = () => {
 
                         <div className="flex flex-col gap-2">
                             <label className="label">Designation</label>
-                            <select defaultValue="Select Designation" className="select select-ghost" {...register("employee_designation")}>
+                            <select defaultValue="Select Designation" className="select" {...register("employee_designation")}>
                                 <option disabled={true}>Select Designation</option>
                                 <option>Chief Executive</option>
                                 <option>Deputy Executive</option>
@@ -242,7 +258,7 @@ const EmployeeForm = () => {
 
                         <div className="flex flex-col gap-2">
                             <label className="label">Gender</label>
-                            <select defaultValue="Select" className="select select-ghost" {...register("employee_gender")}>
+                            <select defaultValue="Select" className="select" {...register("employee_gender")}>
                                 <option>Select</option>
                                 <option>Male</option>
                                 <option>Female</option>
@@ -258,7 +274,7 @@ const EmployeeForm = () => {
                             />
                         </div>
 
-                        <div className="flex flex-col gap-2">
+                        <div className="flex flex-col gap-2 w-[320px]">
                             <label className="label">Joining Date</label>
                             <DatePicker
                                 selected={selectedDate}
@@ -274,11 +290,40 @@ const EmployeeForm = () => {
 
                         <div className="flex flex-col gap-2">
                             <label className="label">Status</label>
-                            <select defaultValue="Select Status" className="select select-ghost" {...register("employee_status")}>
+                            <select defaultValue="Select Status" className="select" {...register("employee_status")}>
                                 <option>Select Status</option>
                                 <option>Active</option>
                                 <option>Inactive</option>
                             </select>
+                        </div>
+
+                        <div className="flex flex-col gap-2">
+                            <label className="label">Probation Period</label>
+                            <select defaultValue="Select Status" className="select" {...register("probation_period")}>
+                                <option value="">Select Status</option>
+                                <option value="3">3 month</option>
+                                <option value="6">6 month</option>
+                                <option value="12">12 month</option>
+                            </select>
+                        </div>
+
+                        <div className="flex flex-col gap-1">
+                            <label className="label">
+                                <p className="label-text font-medium">Confirmation Date</p>
+                            </label>
+                            <DatePicker
+                                selected={conDate}
+                                onChange={(date) => {
+                                    setCondate(date);
+                                    setValue("confirmation_date", date);
+                                }}
+                                peekNextMonth
+                                showMonthDropdown
+                                showYearDropdown
+                                dropdownMode="select"
+                                dateFormat="dd/MM/yyyy"
+                                className="input input-bordered w-80"
+                            />
                         </div>
 
                     </div>
@@ -365,8 +410,8 @@ const EmployeeForm = () => {
                         </div>
                     </div>
 
-                    <div className="flex justify-end pr-16 pt-3">
-                    <span><input type="checkbox" className="checkbox" {...register("sameAsPerma")} /> Same as permanent address</span>
+                    <div className="flex justify-start md:justify-end ps-3 md:ps-0 pr-16 py-4 md:py-3">
+                        <span><input type="checkbox" className="checkbox" {...register("sameAsPerma")} /> Same as permanent address</span>
                     </div>
 
                     {/* Present Address  */}
@@ -454,10 +499,10 @@ const EmployeeForm = () => {
                 {
                     fields.map((field, i) =>
                         <div key={field.id} className="mx-5.5">
-                            <div className="flex justify-around items-center space-y-2 bg-gray-100">
+                            <div className="flex flex-col md:flex-row justify-start md:justify-around items-start md:items-center px-3 md:px-0 py-2 md:py-0 space-y-2 bg-gray-100">
                                 <div className="flex flex-col gap-2">
                                     <label className="label">Degree Name</label>
-                                    <select className="select w-25" {...register(`education.${i}.degree_name`)}>
+                                    <select className="select w-35 md:w-25" {...register(`education.${i}.degree_name`)}>
                                         <option value="">Select</option>
                                         <option>SSC</option>
                                         <option>HSC</option>
@@ -470,22 +515,22 @@ const EmployeeForm = () => {
 
                                 <div className="flex flex-col gap-2">
                                     <label className="label">Institution Name</label>
-                                    <input type="text" placeholder="Type here" className="input" {...register(`education.${i}.institution_name`)} />
+                                    <input type="text" placeholder="Type here" className="input w-[320px] md:w-auto" {...register(`education.${i}.institution_name`)} />
                                 </div>
 
                                 <div className="flex flex-col gap-2">
                                     <label className="label">Subject</label>
-                                    <input type="text" placeholder="Type here" className="input" {...register(`education.${i}.subject`)} />
+                                    <input type="text" placeholder="Type here" className="input w-[320px] md:w-auto" {...register(`education.${i}.subject`)} />
                                 </div>
 
                                 <div className="flex flex-col gap-2">
                                     <label className="label">Passing Year</label>
-                                    <input type="text" placeholder="Type here" className="input" {...register(`education.${i}.passing_year`)} />
+                                    <input type="text" placeholder="Type here" className="input w-[320px] md:w-auto" {...register(`education.${i}.passing_year`)} />
                                 </div>
 
                                 <div className="flex flex-col gap-2">
                                     <label className="label">Result</label>
-                                    <input type="text" placeholder="Type here" className="input" {...register(`education.${i}.result`)} />
+                                    <input type="text" placeholder="Type here" className="input w-[320px] md:w-auto" {...register(`education.${i}.result`)} />
                                 </div>
 
                                 <div className="mt-5">
@@ -541,25 +586,25 @@ const EmployeeForm = () => {
                 {
                     experienceFields.map((field, i) =>
                         <div key={field.id} className="mx-5.5">
-                            <div className="flex justify-around items-center space-y-2 bg-gray-100">
+                            <div className="flex flex-col md:flex-row justify-start md:justify-around items-start md:items-center px-3 md:px-0 py-2 md:py-0  space-y-2 bg-gray-100">
 
                                 <div className="flex flex-col gap-2">
                                     <label className="label">Organization Name</label>
-                                    <input type="text" placeholder="Type here" className="input" {...register(`experience.${i}.organization_name`)} />
+                                    <input type="text" placeholder="Type here" className="input  w-[320px] md:w-auto" {...register(`experience.${i}.organization_name`)} />
                                 </div>
 
                                 <div className="flex flex-col gap-2">
                                     <label className="label">Organization Address</label>
-                                    <input type="text" placeholder="Type here" className="input" {...register(`experience.${i}.organization_address`)} />
+                                    <input type="text" placeholder="Type here" className="input  w-[320px] md:w-auto" {...register(`experience.${i}.organization_address`)} />
                                 </div>
 
                                 <div className="flex flex-col gap-2">
                                     <label className="label">Designation</label>
-                                    <input type="text" placeholder="Type here" className="input" {...register(`experience.${i}.designation`)} />
+                                    <input type="text" placeholder="Type here" className="input  w-[320px] md:w-auto" {...register(`experience.${i}.designation`)} />
                                 </div>
                                 <div className="flex flex-col gap-2">
                                     <label className="label">Duration</label>
-                                    <input type="text" placeholder="Type here" className="input" {...register(`experience.${i}.duration`)} />
+                                    <input type="text" placeholder="Type here" className="input  w-[320px] md:w-auto" {...register(`experience.${i}.duration`)} />
                                 </div>
 
                                 <div className="flex items-center mt-5 gap-2">

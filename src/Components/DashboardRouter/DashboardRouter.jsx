@@ -33,6 +33,7 @@ import LeaveForm from "../LeaveForm/LeaveForm"
 import AttendenceEditForm from "../AttendenceEditForm/AttendenceEditForm"
 import AttendenceCorrect from "../../Pages/AttendenceCorrect"
 import AttendenceRecord from "../../Pages/AttendenceRecord"
+import ConfirmForm from "../ConfirmForm/ConfirmForm"
 
 const DashboardRouter = createBrowserRouter(
     [
@@ -89,6 +90,10 @@ const DashboardRouter = createBrowserRouter(
                         {
                             path: "/dashboard/module_hr/empl_confirm",
                             Component: Confirmation
+                        },
+                        {
+                            path: "/dashboard/module_hr/conf_form",
+                            Component: ConfirmForm
                         },
                         {
                             path: "/dashboard/module_hr/empl_promotion",

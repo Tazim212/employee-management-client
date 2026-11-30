@@ -60,8 +60,8 @@ const EmployeeProfile = () => {
                     <span>{profile.employee_department}</span>
                 </div>
                 <div>
-                    <h1 className="font-bold">Working Hours</h1>
-                    <span>9 to 6 PM</span>
+                    <h1 className="font-bold">Confirmation Date</h1>
+                    <span>{profile.confirmation_date}</span>
                 </div>
             </div>
 

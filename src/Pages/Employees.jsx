@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../Hooks/useAxiosSecure";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate, useParams } from "react-router";
@@ -7,18 +7,21 @@ import { FiEdit } from "react-icons/fi";
 import Swal from "sweetalert2";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { useState } from "react";
+import Loading from "../Context/Loading";
 
 const Employees = () => {
     const axiosSecure = useAxiosSecure()
     const navigate = useNavigate()
     const [page, setPage] = useState(1)
 
-    const { data: employees = [], refetch } = useQuery({
+    const { data: employees = [], refetch, isLoading } = useQuery({
         queryKey: ["employees", page],
         queryFn: async () => {
-            const res = await axiosSecure.get(`/employees?&page=${page}&limit=7`)
+            const res = await axiosSecure.get(`/empl?&page=${page}&limit=7`)
             return res.data
-        }
+        },
+        placeholderData: keepPreviousData,
+        staleTime: 60 * 1000,
     })
     const employee = employees.result || []
     const TotalPages = employees.TotalPages || 1
@@ -67,6 +70,9 @@ const Employees = () => {
         });
     }
 
+    if(isLoading){
+        return <Loading></Loading>
+    }
     return (
         <div>
             <Helmet>

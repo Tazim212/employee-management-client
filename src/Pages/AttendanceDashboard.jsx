@@ -13,6 +13,7 @@ import {
     useIsTooltipActive,
     BarChart,
     Bar,
+    Cell,
     XAxis,
     YAxis,
     CartesianGrid,
@@ -92,75 +93,10 @@ const AttendanceDashboard = ({ isAnimationActive = true }) => {
                     {name}
                 </tspan>
                 <tspan x={x} dy="1.2em">
-                    {`${((percent ?? employees.length) * 100).toFixed(0)}%`}
+                    {`${((percent ?? 0) * 100).toFixed(0)}%`}
+                    {/* {`${((percent ?? employees.length) * 100).toFixed(0)}%`} */}
                 </tspan>
             </text>
-        );
-    };
-    // const renderCustomizedLabel = ({
-    //     cx,
-    //     cy,
-    //     midAngle,
-    //     innerRadius,
-    //     outerRadius,
-    //     percent,
-    //     name,
-    // }) => {
-    //     if (
-    //         cx == null ||
-    //         cy == null ||
-    //         innerRadius == null ||
-    //         outerRadius == null
-    //     ) {
-    //         return null;
-    //     }
-
-    //     const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
-
-    //     const ncx = Number(cx);
-    //     const ncy = Number(cy);
-
-    //     const x = ncx + radius * Math.cos(-(midAngle ?? 0) * RADIAN);
-    //     const y = ncy + radius * Math.sin(-(midAngle ?? 0) * RADIAN);
-
-    //     return (
-    //         <text
-    //             x={x}
-    //             y={y}
-    //             fill="white"
-    //             textAnchor="middle"
-    //             dominantBaseline="central"
-    //             fontSize={16}
-    //         >
-    //             <tspan x={x} dy="-0.6em">
-    //                 {name}
-    //             </tspan>
-    //             <tspan x={x} dy="1.2em">
-    //                 {`${((percent ?? 1) * 100).toFixed(0)}%`}
-    //             </tspan>
-    //         </text>
-    //     );
-    // };
-
-    // Custom Pie Shape
-    const MyCustomPie = (props) => {
-        const p = useActiveTooltipDataPoints();
-        const isAnyPieActive = useIsTooltipActive();
-        const isThisPieActive = isAnyPieActive && props.payload === p?.[0];
-        let fillOpacity;
-        if (isAnyPieActive && !isThisPieActive) {
-            fillOpacity = 0.5;
-        } else {
-            fillOpacity = 1;
-        }
-        return (
-            <Sector
-                {...props}
-                fill={COLORS[props.index % COLORS.length]}
-                stroke="none"
-                fillOpacity={fillOpacity}
-                style={{ transition: 'fill-opacity 0.3s ease' }}
-            />
         );
     };
 
@@ -189,7 +125,7 @@ const AttendanceDashboard = ({ isAnimationActive = true }) => {
     const { data: recent = [] } = useQuery({
         queryKey: ["recent_checkins"],
         queryFn: async () => (await axiosSecure.get("/recent_checkins?limit=5")).data,
-        refetchInterval: 5000, // 30 sec por por auto refresh
+        refetchInterval: 5000, 
     });
 
 
@@ -229,7 +165,7 @@ const AttendanceDashboard = ({ isAnimationActive = true }) => {
 
             <div className="flex flex-col md:flex-row justify-center items-center gap-2 mx-3">
 
-                <div className="w-1/2">
+                <div className="w-full md:w-1/2">
                     <div className="my-5 mx-4 bg-gray-200 border rounded-2xl shadow-sm p-4">
                         <div className="ps-4 pt-2 pb-4">
                             <h1 className="text-2xl font-bold">Weekly Attendance Trend</h1>
@@ -265,34 +201,62 @@ const AttendanceDashboard = ({ isAnimationActive = true }) => {
                     </div>
                 </div>
 
-                <div className="mx-1 bg-gray-200 border rounded-2xl w-1/2">
-                    <div className="ps-3 pt-2">
-                        <h1 className="text-2xl font-bold">Today’s Overview</h1>
+
+                <div className="mx-1 bg-gray-200 border rounded-2xl w-full md:w-1/2">
+                    <div className="ps-3 pt-5 text-center md:text-left">
+                        <h1 className="text-2xl font-bold">Today's Overview</h1>
                         <p>Live attendance distribution</p>
                     </div>
-                    <div className="flex justify-self-center-safe gap-4">
-                        <PieChart style={{ width: '300px', maxWidth: '500px', height: 370 }} responsive>
-                            <Pie
-                                data={data}
-                                labelLine={false}
-                                label={renderCustomizedLabel}
-                                dataKey="value"
-                                nameKey="name"
-                                isAnimationActive={isAnimationActive}
-                                shape={MyCustomPie}
-                            />
-                        </PieChart>
-                        <div className="text-lg font-semibold pt-30">
-                            <p><span aria-label="success" className="status bg-blue-800"></span> Present</p>
-                            <p><span aria-label="success" className="status status-success"></span> Absemt</p>
-                            <p><span aria-label="success" className="status status-warning"></span> Late</p>
+
+                    <div className="flex justify-center-safe items-center">
+
+                        <div className="w-full h-87.5">
+                            <ResponsiveContainer width="100%" height="100%">
+                                <PieChart>
+                                    <Pie
+                                        data={data}
+                                        cx="40%"
+                                        cy="50%"
+                                        outerRadius={110}
+                                        dataKey="value"
+                                        nameKey="name"
+                                        label={renderCustomizedLabel}
+                                        labelLine={false}
+                                        isAnimationActive={isAnimationActive}
+                                    >
+                                        {data.map((entry, index) => (
+                                            <Cell
+                                                key={entry.name}
+                                                fill={COLORS[index % COLORS.length]}
+                                            />
+                                        ))}
+                                    </Pie>
+                                    <Tooltip />
+                                </PieChart>
+                            </ResponsiveContainer>
                         </div>
+
+                        <div className="text-lg font-semibold pe-0 md:pe-20">
+                            <p className="flex items-center gap-2"><span className="status bg-blue-800"></span> Present</p>
+                            <p className="flex items-center gap-2"><span className="status status-success"></span> Absent</p>
+                            <p className="flex items-center gap-2"><span className="status status-warning"></span> Late</p>
+                        </div>
+
                     </div>
                 </div>
+
             </div>
 
-            <div className="overflow-x-auto my-6">
-                <table className="table w-280 mx-auto">
+            <div className="overflow-x-auto bg-gray-100 m-6 py-3 rounded-3xl">
+                <div className="flex justify-between items-center mx-0 md:mx-6">
+                    <div>
+                        <h2 className="text-xl font-bold">Recent Checkins</h2>
+                        <p>
+                            Latest employee attendance activity
+                        </p>
+                    </div>
+                </div>
+                <table className="table w-280 mx-auto pt-3">
                     <thead>
                         <tr className="bg-gray-500 text-gray-100">
                             {/* <th>#</th> */}

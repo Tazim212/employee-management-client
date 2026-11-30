@@ -5,6 +5,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { subMonths, addMonths, format } from "date-fns";
 import * as XLSX from "xlsx";
+import { LuDownload } from "react-icons/lu";
 
 const AttendenceRecord = () => {
     const axiosSecure = useAxiosSecure()
@@ -69,7 +70,7 @@ const AttendenceRecord = () => {
                     <p>View employee-wise attendance history and detailed records.</p>
                 </div>
                 <div className="space-x-3">
-                    <button onClick={handleExport} className="btn btn-soft btn-warning">Export Records</button>
+                    <button onClick={handleExport} className="btn btn-soft btn-warning"><span><LuDownload /></span>Export Records</button>
                 </div>
             </div>
             <div className="overflow-x-auto bg-gray-100 m-6 py-3 rounded-3xl">

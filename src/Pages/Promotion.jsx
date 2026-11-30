@@ -1,9 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import useAxiosSecure from "../Hooks/useAxiosSecure";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import { useState } from "react";
 
 const Promotion = () => {
     const axiosSecure = useAxiosSecure()
+    const [page, setPage] = useState(1)
 
     const { data: promotions = [] } = useQuery({
         queryKey: ["promotions"],
@@ -12,6 +15,9 @@ const Promotion = () => {
             return res.data
         }
     })
+
+    const promotion = promotions.result || [];
+    const TotalPages = promotions.TotalPages || 1
 
     return (
         <div>
@@ -35,7 +41,7 @@ const Promotion = () => {
                     </thead>
                     <tbody>
                         {
-                            promotions.map((promo) =>
+                            promotion.map((promo) =>
                                 <tr key={promo._id}>
                                     <td>{promo.employee_id}</td>
                                     <td>{promo.employee_name}</td>
@@ -51,6 +57,39 @@ const Promotion = () => {
                         }
                     </tbody>
                 </table>
+            </div>
+            <div className="flex gap-2 justify-center mt-4">
+                <button onClick={() => setPage(1)} className="btn">
+                    <IoIosArrowBack />
+                </button>
+                <button
+                    className="btn"
+                    onClick={() => setPage((p) => p - 1)}
+                    disabled={page === 1}
+                >
+                    Prev
+                </button>
+
+                {[...Array(TotalPages).keys()].map((n) => (
+                    <button
+                        key={n}
+                        className={`btn ${page === n + 1 ? "btn-primary" : ""}`}
+                        onClick={() => setPage(n + 1)}
+                    >
+                        {n + 1}
+                    </button>
+                ))}
+
+                <button
+                    className="btn"
+                    onClick={() => setPage((p) => p + 1)}
+                    disabled={page === TotalPages}
+                >
+                    Next
+                </button>
+                <button onClick={() => setPage(TotalPages)} className="btn">
+                    <IoIosArrowForward />
+                </button>
             </div>
         </div>
     )
