@@ -13,17 +13,19 @@ const Login = () => {
 
     const handleLogin = (data) => {
         handleSigned(data.email, data.password)
-        .then(res =>{
-            // console.log(res.user)
-            navigate("/dashboard")
-        })
-        .catch(err =>{
-            setError(err.message)
-        })
+            .then(res => {
+                // console.log(res.user)
+                navigate("/dashboard")
+            })
+            .catch(err => {
+                setError(err.message)
+            })
     }
 
     return (
         <div className="bg-linear-to-r from-blue-300 to-emerald-700 opacity-70">
+            <Link to="/careers"><button className="btn btn-soft mt-4">Careers</button></Link>
+
             <form onSubmit={handleSubmit(handleLogin)}>
                 <div className="hero min-h-screen">
                     <div className="card bg-mauve-700 w-full max-w-sm shrink-0 shadow-2xl hover:translate-1">

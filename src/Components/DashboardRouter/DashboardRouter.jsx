@@ -34,6 +34,10 @@ import AttendenceEditForm from "../AttendenceEditForm/AttendenceEditForm"
 import AttendenceCorrect from "../../Pages/AttendenceCorrect"
 import AttendenceRecord from "../../Pages/AttendenceRecord"
 import ConfirmForm from "../ConfirmForm/ConfirmForm"
+import RecruitmentForm from "../RecruitmentForm/RecruitmentForm"
+import Careers from "../Careers/Careers"
+import JobDetails from "../../Pages/JobDetails"
+import ApplyForm from "../../Pages/ApplyForm"
 
 const DashboardRouter = createBrowserRouter(
     [
@@ -44,6 +48,18 @@ const DashboardRouter = createBrowserRouter(
         {
             path: "/login",
             Component: Login,
+        },
+        {
+            path:"/careers",
+            Component: Careers
+        },
+        {
+            path:"/job_detail/:id",
+            Component: JobDetails
+        },
+        {
+            path:"/apply_form/:id",
+            Component: ApplyForm
         },
         {
             path: "/dashboard",
@@ -102,6 +118,14 @@ const DashboardRouter = createBrowserRouter(
                         {
                             path: "/dashboard/module_hr/promo_form",
                             Component: PromotionForm
+                        },
+                        {
+                            path: "/dashboard/module_hr/recruitment",
+                            Component: Recruitment
+                        },
+                        {
+                            path: "/dashboard/module_hr/recruit_form",
+                            Component: RecruitmentForm
                         },
                     ]
                 },

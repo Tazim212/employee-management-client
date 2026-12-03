@@ -52,7 +52,6 @@ const ConfirmForm = () => {
                 <div className="space-x-3.5">
                     <Link to="/dashboard/module_hr/empl_confirm"><button type="button" className="btn btn-soft btn-error rounded-lg cursor-pointer">Confirmation</button></Link>
                 </div>
-
             </div>
             <form onSubmit={handleSubmit(handleConfirm)} className="space-y-6 w-285 p-4 mx-auto my-3 bg-gray-100 rounded-2xl opacity-75">
 

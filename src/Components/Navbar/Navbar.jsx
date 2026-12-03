@@ -68,14 +68,14 @@ const Navbar = () => {
                                 </Link>
                             </li>
                             <li>
-                                <Link to="/performance" className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Performance">
+                                <Link to="/dashboard/module_hr/performance" className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Performance">
                                     <span><FaArrowTrendUp /></span>
                                     <span className="is-drawer-close:hidden">Performance</span>
                                 </Link>
                             </li>
                             
                             <li>
-                                <Link to="/recruitment" className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Recruitment">
+                                <Link to="/dashboard/module_hr/recruitment" className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Recruitment">
                                     <span><PiSuitcaseSimpleFill /></span>
                                     <span className="is-drawer-close:hidden">Recruitment</span>
                                 </Link>
