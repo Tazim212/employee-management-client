@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import useAxiosSecure from "../../Hooks/useAxiosSecure"
 import { Link } from "react-router"
+import { FaArrowLeft } from "react-icons/fa"
 
 const Careers = () => {
     const axiosSecure = useAxiosSecure()
@@ -13,14 +14,14 @@ const Careers = () => {
         }
     })
 
-    console.log(recruit)
     return (
         <div>
+            <Link to="/login" className="flex items-center gap-1 my-2 ms-6 btn btn-info w-40"><FaArrowLeft></FaArrowLeft> Back To LogIn</Link>
             <h2 className="text-2xl font-bold text-center py-4">Welcome to our career page</h2>
 
             {
                 recruit.map(rec =>
-                    <div className="card bg-indigo-200 border border-base-300 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 w-2/3 h-full mx-auto">
+                    <div className="card bg-indigo-200 border border-base-300 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 w-2/3 mx-auto my-3">
 
                         <div className="card-body p-5">
 
@@ -50,7 +51,7 @@ const Careers = () => {
                             </div>
 
                             {/* Job Information */}
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
 
                                 <div className="flex items-center gap-2">
                                     <div>
@@ -62,7 +63,11 @@ const Careers = () => {
                                 <div className="flex items-center gap-2">
                                     <div>
                                         <p className="text-xs text-base-content/50">Salary</p>
-                                        <p className="text-sm font-medium">{rec.salaryMin} - {rec.salaryMax}</p>
+                                        <p className="text-sm font-medium">
+                                            {
+                                                (rec?.salaryMin !== 0 || rec?.salaryMin > 0) && (rec?.salaryMax !== 0 || rec?.salaryMax > 0) ? `${rec?.salaryMin}-${rec?.salaryMax}` : "Negotiable"
+                                            }
+                                        </p>
                                     </div>
                                 </div>
 
@@ -112,20 +117,20 @@ const Careers = () => {
                             <div className="divider my-0"></div>
 
                             {/* Footer */}
-                            <div className="flex flex-col sm:flex-row justify-between gap-3 w-1/3">
+                            <div className="flex flex-col sm:flex-row justify-around gap-1 w-1/3">
 
                                 <Link to={`/job_detail/${rec._id}`}>
                                     <button
-                                        className="btn btn-outline btn-accent flex-1"
+                                        className="btn btn-outline btn-accent"
                                     >
                                         View Details
                                     </button>
                                 </Link>
 
-                                <Link to={`/apply_form/${rec.id}`}>
+                                <Link to={`/apply_form/${rec._id}`}>
                                     <button
                                         disabled={rec.status !== "Active"}
-                                        className="btn btn-primary flex-1"
+                                        className="btn btn-primary"
                                     >
                                         Apply Now
                                     </button>

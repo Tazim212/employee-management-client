@@ -47,7 +47,7 @@ const JobDetails = () => {
                 </div>
 
                 <div className="md:text-right">
-                    <Link to={`/apply_form/${detail._id}`}>
+                    <Link to={`/apply_form/${id}`}>
                         <button
                             className="btn btn-primary"
                             disabled={detail?.status === "Closed"}
@@ -131,7 +131,11 @@ const JobDetails = () => {
                         <div>
                             <dt className="text-sm text-base-content/60">Salary</dt>
                             <dd className="font-medium">
-                                ৳ {Number(detail?.salaryMin).toLocaleString("en-IN")} - ৳ {Number(detail?.salaryMax).toLocaleString("en-IN")}
+
+                                {
+                                    (detail?.salaryMin !== 0 || detail?.salaryMin > 0) && (detail?.salaryMax !== 0 || detail?.salaryMax > 0) ? `৳ ${detail?.salaryMin}-৳ ${detail?.salaryMax}` : "Negotiable"
+                                }
+                                {/* {Number(detail?.salaryMin).toLocaleString("en-IN")} - ৳ {Number(detail?.salaryMax).toLocaleString("en-IN")} */}
                             </dd>
                         </div>
                         <div>

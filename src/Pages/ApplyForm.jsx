@@ -35,6 +35,14 @@ const ApplyForm = () => {
         console.log(data);
     };
 
+    if (isLoading) {
+        return (
+            <div className="flex justify-center py-24">
+                <span className="loading loading-spinner loading-lg"></span>
+            </div>
+        );
+    }
+
     return (
         <div className="min-h-screen bg-gray-50 py-8 px-4">
 
@@ -91,7 +99,7 @@ const ApplyForm = () => {
                                     <span className="flex items-center gap-2">
                                         <FaMoneyBillWave />
                                         {
-                                            (detail?.salaryMin) && (detail?.salaryMax) ? `${detail?.salaryMin}-${detail?.salaryMax}` : "Negotiable"
+                                            (detail?.salaryMin !== 0 || detail?.salaryMin > 0) && (detail?.salaryMax !== 0 || detail?.salaryMax > 0) ? `${detail?.salaryMin}-${detail?.salaryMax}` : "Negotiable"
                                         }
                                     </span>
                                 </div>

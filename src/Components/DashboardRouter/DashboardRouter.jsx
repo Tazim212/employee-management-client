@@ -120,6 +120,10 @@ const DashboardRouter = createBrowserRouter(
                             Component: PromotionForm
                         },
                         {
+                            path: "/dashboard/module_hr/performance",
+                            Component: Performance
+                        },
+                        {
                             path: "/dashboard/module_hr/recruitment",
                             Component: Recruitment
                         },
