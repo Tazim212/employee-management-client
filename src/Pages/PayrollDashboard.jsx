@@ -15,7 +15,6 @@ const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
 const PayrollDashboard = ({ isAnimationActive = true }) => {
     const axiosSecure = useAxiosSecure()
-    const [employees, setEmployees] = useState([])
     const [stat, setStat] = useState([])
 
     const { data: deptPayroll = [], isLoading } = useQuery({
@@ -25,7 +24,6 @@ const PayrollDashboard = ({ isAnimationActive = true }) => {
             return res.data;
         }
     })
-    const employee = employees.result || []
 
     const renderCustomizedLabel = ({
         cx,
@@ -110,12 +108,13 @@ const PayrollDashboard = ({ isAnimationActive = true }) => {
     ];
 
 
-    useEffect(() => {
-        axiosSecure.get('/employees')
-            .then(res => {
-                setEmployees(res.data)
-            })
-    }, [])
+    const {data: employee=[]} = useQuery({
+        queryKey: ["employee"],
+        queryFn: async() =>{
+            const res = await axiosSecure.get("/employees")
+            return res.data;
+        }
+    })
 
     const deptCount = employee.reduce((acc, e) => {
         const dept = e.employee_department;

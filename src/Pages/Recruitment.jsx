@@ -18,7 +18,7 @@ const Recruitment = () => {
             return res.data
         }
     })
-    
+
     return (
         <div>
             <div className="flex justify-between items-center my-2 mx-6 bg-gray-200 px-2 py-1 rounded-2xl">
@@ -104,31 +104,38 @@ const Recruitment = () => {
                                             <th>Job Title</th>
                                             <th>Department</th>
                                             <th>Vacancies</th>
+                                            <th>Posted At</th>
                                             <th>Deadline</th>
                                             <th>Salary Range</th>
+                                            <th>Status</th>
                                             <th>Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody>
 
                                         {
-                                        recruit.map((rec, i) =>
-                                            <tr key={rec._id}>
-                                                <td>{i + 1}</td>
-                                                <td>{rec.job_title}</td>
-                                                <td>{rec.department}</td>
-                                                <td>{rec.vacancies}</td>
-                                                <td>{rec.deadline}</td>
-                                                <td>{rec.salary_range}</td>
-                                                {/* <td>{conf.confirmation_date}</td> */}
-                                                <td className="space-x-2 flex">
-                                                    <button type="button" className="cursor-pointer text-green-700"><FiEdit></FiEdit></button>
-                                                    <button type="button" className="cursor-pointer text-red-600"><FaTrash></FaTrash></button>
-                                                </td>
-                                            </tr>
+                                            recruit.map((rec, i) =>
+                                                <tr key={rec._id}>
+                                                    <td>{i + 1}</td>
+                                                    <td>{rec.jobTitle}</td>
+                                                    <td>{rec.department}</td>
+                                                    <td>{rec.vacancies}</td>
+                                                    <td>{rec.created_at}</td>
+                                                    <td>{rec.deadline}</td>
+                                                    <td>
+                                                        {
+                                                            (rec?.salaryMin !== 0 || rec?.salaryMin > 0) && (rec?.salaryMax !== 0 || rec?.salaryMax > 0) ? `${rec?.salaryMin}-${rec?.salaryMax}` : "Negotiable"
+                                                        }
+                                                    </td>
+                                                    <td><span className="badge badge-primary badge-soft">{rec.status}</span></td>
+                                                    <td className="space-x-2 flex">
+                                                        <button type="button" className="cursor-pointer text-green-700"><FiEdit></FiEdit></button>
+                                                        <button type="button" className="cursor-pointer text-red-600"><FaTrash></FaTrash></button>
+                                                    </td>
+                                                </tr>
 
-                                        )
-                                    }
+                                            )
+                                        }
                                     </tbody>
                                 </table>
                             </div>

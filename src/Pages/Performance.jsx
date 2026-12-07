@@ -49,6 +49,15 @@ const Performance = () => {
         }
     })
 
+    const { data: performStat = [] } = useQuery({
+        queryKey: ["performStat"],
+        queryFn: async () => {
+            const res = await axiosSecure.get('/perform_stat')
+            return res.data;
+        },
+        refetchInterval: 1000
+    })
+
     const openEditModal = (rev) => {
         setEditReview(rev);        // _id lagbe update er shomoy
         reset(rev);            // form e purono data bosao
@@ -117,28 +126,28 @@ const Performance = () => {
                 <div className="stats w-60 shadow transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105">
                     <div className="stat">
                         <div className="text-md flex items-center gap-4">Total Reviews <span className="p-3 bg-emerald-100 rounded-xl"><IoDocumentTextSharp /></span></div>
-                        <div className="stat-value">9</div>
+                        <div className="stat-value">{performStat[0]?.total}</div>
                         <div className="stat-desc">Across 3 departments</div>
                     </div>
                 </div>
                 <div className="stats w-60 shadow transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105">
                     <div className="stat">
                         <div className="text-md flex items-center gap-4">Completed <span className="p-3 bg-red-100 rounded-xl"><FaUsers /></span></div>
-                        <div className="stat-value flex items-center">5</div>
+                        <div className="stat-value flex items-center">{performStat[0]?.completed}</div>
                         <div className="stat-desc">Candidates in the current pipeline</div>
                     </div>
                 </div>
                 <div className="stats w-60 shadow transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105">
                     <div className="stat">
-                        <div className="text-md flex items-center gap-4">In Progress <span className="p-3 bg-purple-100 rounded-xl"><FaCalendar /></span></div>
-                        <div className="stat-value">1</div>
+                        <div className="text-md flex items-center gap-4">In Review <span className="p-3 bg-purple-100 rounded-xl"><FaCalendar /></span></div>
+                        <div className="stat-value">{performStat[0]?.inReview}</div>
                         <div className="stat-desc">Currently scheduled</div>
                     </div>
                 </div>
                 <div className="stats w-60 shadow transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105">
                     <div className="stat">
                         <div className="text-md flex items-center gap-4">Average Rating <span className="p-3 bg-emerald-100 rounded-xl"><IoMdCheckmark /></span></div>
-                        <div className="stat-value">1</div>
+                        <div className="stat-value">{performStat[0]?.avgScore.toFixed(2)}</div>
                         <div className="stat-desc">Ready to convert to employee</div>
                     </div>
                 </div>
@@ -181,7 +190,7 @@ const Performance = () => {
                                     <td>{rev.review_period}</td>
                                     <td>{rev.score}/5</td>
                                     <td>{rev.reviewer_name}</td>
-                                    <td>{rev.status}</td>
+                                    <td><span className="badge badge-success badge-soft">{rev.status}</span></td>
                                     <td className="space-x-2 flex items-center">
                                         <button onClick={() => {
                                             setSelectedReview(rev),
@@ -196,10 +205,10 @@ const Performance = () => {
                                             onClick={() => {
                                                 openEditModal(rev)
                                             }}
-                                            className="cursor-pointer text-lg">
+                                            className="cursor-pointer text-md">
                                             <FaEdit></FaEdit>
                                         </button>
-                                        <button type="button" className="cursor-pointer text-lg"><FaDownload></FaDownload></button>
+                                        <button type="button" className="cursor-pointer text-md"><FaDownload></FaDownload></button>
                                     </td>
                                 </tr>
                             )

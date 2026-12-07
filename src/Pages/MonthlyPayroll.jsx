@@ -13,11 +13,16 @@ const MonthlyPayroll = () => {
         }
     })
 
+    console.log(payrolls)
     return (
         <div>
-            <div>
-                <h2 className="text-xl font-bold">Payroll Records</h2>
-                <p>All employee payroll for March 2025</p>
+            <div className="flex justify-between items-center my-2 mx-6 bg-gray-200 px-2 py-1 rounded-2xl">
+                <div>
+                    <h1 className="text-xl font-bold">Monthly Payroll</h1>
+                    <p>View and manage payroll records by month and year.</p>
+                </div>
+
+                {/* <Link to="/dashboard/module_hr/recruit_form"><button className="btn btn-primary btn-outline">+ Post New Job</button></Link> */}
             </div>
 
             <div className="overflow-x-auto mt-3">
@@ -38,7 +43,7 @@ const MonthlyPayroll = () => {
                     <tbody>
                         {
                             payrolls.map((payroll, i) =>
-                                <tr>
+                                <tr key={payroll._id}>
                                     <td>{payroll.employee_name}</td>
                                     <td>{payroll.basic_salary}</td>
                                     <td></td>
