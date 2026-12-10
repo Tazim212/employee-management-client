@@ -40,6 +40,8 @@ import JobDetails from "../../Pages/JobDetails"
 import ApplyForm from "../../Pages/ApplyForm"
 import Bonus from "../../Pages/Bonus"
 import BonusForm from "../Bonusform/BonusForm"
+import PayrollProcess from "../../Pages/PayrollProcess"
+import PayrollHistory from "../../Pages/PayrollHistory"
 
 const DashboardRouter = createBrowserRouter(
     [
@@ -152,6 +154,10 @@ const DashboardRouter = createBrowserRouter(
                             Component: PayrollForm
                         },
                         {
+                            path: "/dashboard/module_payroll/payroll_edit/:id",
+                            Component: PayrollEditForm
+                        },
+                        {
                             path: "/dashboard/module_payroll/monthly_pay",
                             Component: MonthlyPayroll
                         },
@@ -162,6 +168,14 @@ const DashboardRouter = createBrowserRouter(
                         {
                             path: "/dashboard/module_payroll/bonus_form",
                             Component: BonusForm
+                        },
+                        {
+                            path: "/dashboard/module_payroll/salary_process",
+                            Component: PayrollProcess
+                        },
+                        {
+                            path: "/dashboard/module_payroll/pay_history",
+                            Component: PayrollHistory
                         },
                     ]
                 },

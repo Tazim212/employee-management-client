@@ -130,7 +130,7 @@ const Payroll = () => {
                                     </td>
                                     <td><div className="badge badge-accent text-black">{payroll.status ? payroll.status : "null"}</div></td>
                                     <td className="space-x-2 flex">
-                                        <Link to={`/dashboard/payroll_edit/${payroll._id}`}><button className="btn btn-outline btn-success" title="Edit"><FaEdit></FaEdit></button></Link>
+                                        <Link to={`/dashboard/module_payroll/payroll_edit/${payroll._id}`}><button className="btn btn-outline btn-success" title="Edit"><FaEdit></FaEdit></button></Link>
                                         <button onClick={() => handleOpenModal(payroll._id)} className="btn btn-primary">Payslip</button>
                                     </td>
                                 </tr>

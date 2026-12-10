@@ -31,7 +31,7 @@ const PayrollEditForm = () => {
         .then(res =>{
             // console.log(res.data)
             if(res.data.matchedCount > 0){
-                navigate("/dashboard/payroll")
+                navigate("/dashboard/module_payroll/payroll")
             }
         })
     }
