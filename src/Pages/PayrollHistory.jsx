@@ -14,12 +14,7 @@ const PayrollHistory = () => {
     const [status, setStatus] = useState("All");
     const [selectedEmployee, setSelectedEmployee] = useState(null);
 
-    // Fetch payroll history
-    const {
-        data: historyData = [],
-        isLoading,
-        isError,
-    } = useQuery({
+    const {data: historyData = [], isLoading, isError} = useQuery({
         queryKey: ["payroll_history", month],
         queryFn: async () => {
             const res = await axiosSecure.get(
@@ -29,10 +24,8 @@ const PayrollHistory = () => {
         },
     });
 
-    // API response array theke single history document
     const history = historyData[0] || null;
 
-    // Nested payroll employee records
     const payrolls = history?.payrolls || [];
 
     // Summary data
@@ -53,7 +46,7 @@ const PayrollHistory = () => {
     });
 
     const formatMoney = (amount) =>
-        `৳${Number(amount || 0).toLocaleString("en-BD")}`;
+        `৳ ${Number(amount || 0).toLocaleString("en-BD")}`;
 
     const formatDate = (date) => {
         if (!date) return "N/A";
@@ -82,10 +75,9 @@ const PayrollHistory = () => {
     }
 
     return (
-        <div className="p-4 md:p-6 space-y-6">
+        <div className="p-4 md:p-3 space-y-6">
 
-            {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-gray-200 p-2 rounded-2xl">
                 <div>
                     <h2 className="text-2xl font-bold text-base-content">
                         Payroll History
@@ -111,7 +103,7 @@ const PayrollHistory = () => {
             {/* Summary Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
-                <div className="card bg-base-100 shadow-sm border border-base-300">
+                <div className="card shadow transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105">
                     <div className="card-body p-5">
                         <div className="flex justify-between items-center">
                             <div>
@@ -129,7 +121,7 @@ const PayrollHistory = () => {
                     </div>
                 </div>
 
-                <div className="card bg-base-100 shadow-sm border border-base-300">
+                <div className="card shadow transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105">
                     <div className="card-body p-5">
                         <div className="flex justify-between items-center">
                             <div>
@@ -147,7 +139,7 @@ const PayrollHistory = () => {
                     </div>
                 </div>
 
-                <div className="card bg-base-100 shadow-sm border border-base-300">
+                <div className="card shadow transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105">
                     <div className="card-body p-5">
                         <div className="flex justify-between items-center">
                             <div>
@@ -165,7 +157,7 @@ const PayrollHistory = () => {
                     </div>
                 </div>
 
-                <div className="card bg-base-100 shadow-sm border border-base-300">
+                <div className="card shadow transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105">
                     <div className="card-body p-5">
                         <div className="flex justify-between items-center">
                             <div>
@@ -186,7 +178,7 @@ const PayrollHistory = () => {
             </div>
 
             {/* Additional Summary */}
-            <div className="card bg-base-100 border border-base-300 shadow-sm">
+            <div className="card bg-gray-100 border border-base-300 shadow-sm">
                 <div className="card-body p-5">
                     <h3 className="font-semibold text-base-content mb-3">
                         Payroll Breakdown
@@ -225,7 +217,7 @@ const PayrollHistory = () => {
             </div>
 
             {/* Table Section */}
-            <div className="card bg-base-100 border border-base-300 shadow-sm">
+            <div className="card bg-gray-100 border border-base-300 shadow-sm">
                 <div className="card-body p-4 md:p-5">
 
                     <div className="flex flex-col md:flex-row justify-between gap-3 mb-4">
@@ -267,12 +259,13 @@ const PayrollHistory = () => {
                     <div className="overflow-x-auto">
                         <table className="table table-zebra">
                             <thead>
-                                <tr className="text-xs uppercase">
+                                <tr className="text-xs uppercase bg-emerald-700 text-gray-100">
                                     <th>Employee</th>
                                     <th>Department</th>
                                     <th>Basic Salary</th>
                                     <th>Allowance</th>
                                     <th>Overtime</th>
+                                    <th>Bonus</th>
                                     <th>Deduction</th>
                                     <th>Net Salary</th>
                                     <th>Status</th>
@@ -299,6 +292,7 @@ const PayrollHistory = () => {
                                         <td>{formatMoney(item.total_allowance)}</td>
 
                                         <td>{formatMoney(item.overtime_amount)}</td>
+                                        <td>{formatMoney(item.bonus_amount)}</td>
 
                                         <td className="text-error">
                                             {formatMoney(item.total_deduction)}
@@ -311,9 +305,9 @@ const PayrollHistory = () => {
                                         <td>
                                             <span
                                                 className={`badge badge-sm ${
-                                                    item.status?.toLowerCase() === "paid"
+                                                    item.status === "Paid"
                                                         ? "badge-success"
-                                                        : item.status?.toLowerCase() === "processing"
+                                                        : item.status === "Processing"
                                                         ? "badge-info"
                                                         : "badge-warning"
                                                 }`}

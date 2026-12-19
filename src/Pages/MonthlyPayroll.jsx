@@ -13,7 +13,7 @@ const MonthlyPayroll = () => {
         ? `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, "0")}`
         : "";
 
-    const { data: payrolls = [] } = useQuery({
+    const { data: payrolls = [], isLoading } = useQuery({
         queryKey: ["monthlyPay", salaryMonth],
         enabled: !!salaryMonth,
         queryFn: async () => {
@@ -21,7 +21,8 @@ const MonthlyPayroll = () => {
             return res.data
         }
     })
-    console.log(payrolls)
+
+    
     return (
         <div>
             <div className="flex justify-between items-center my-2 mx-6 bg-gray-200 px-2 py-1 rounded-2xl">
@@ -33,33 +34,32 @@ const MonthlyPayroll = () => {
                 {/* <Link to="/dashboard/module_hr/recruit_form"><button className="btn btn-primary btn-outline">+ Post New Job</button></Link> */}
             </div>
 
-            <div className="flex justify-between items-center mx-0 md:mx-6 bg-gray-100 rounded-xl p-3">
-                <div className="flex items-center gap-4 flex-1">
-                    <span className="text-blue-300 bg-mauve-200 rounded-md p-1.5"><FaCalendar></FaCalendar></span>
-                    <div>
-                        <h2>Payroll Statement</h2>
-                        <p className="font-bold">
-                            {selectedDate
-                                ? selectedDate.toLocaleDateString("en-US", { month: "long", year: "numeric" })
-                                : "No month selected"}</p>
+            <div className="overflow-x-auto mt-3 bg-gray-100 rounded-xl max-w-290 mx-auto">
+                <div className="flex justify-between items-center p-2">
+                    <div className="flex items-center gap-4 flex-1">
+                        <span className="text-blue-300 bg-mauve-200 rounded-md p-1.5"><FaCalendar></FaCalendar></span>
+                        <div>
+                            <h2>Payroll Statement</h2>
+                            <p className="font-bold">
+                                {selectedDate
+                                    ? selectedDate.toLocaleDateString("en-US", { month: "long", year: "numeric" })
+                                    : "No month selected"}</p>
+                        </div>
                     </div>
+
+                    <DatePicker
+                        selected={selectedDate}
+                        onChange={(date) => setSelectedDate(date)}
+                        showMonthYearPicker
+                        dropdownMode="select"
+                        dateFormat="MMM-yyyy"
+                        className="input input-bordered w-80 flex-1"
+                    />
+
                 </div>
-
-                <DatePicker
-                    selected={selectedDate}
-                    onChange={(date) => setSelectedDate(date)}
-                    showMonthYearPicker
-                    dropdownMode="select"
-                    dateFormat="MMM-yyyy"
-                    className="input input-bordered w-80 flex-1"
-                />
-
-            </div>
-
-            <div className="overflow-x-auto mt-3">
-                <table className="table w-287.5 ms-7">
+                <table className="table w-287.5 ps-1">
                     <thead>
-                        <tr className="bg-gray-500 text-gray-100">
+                        <tr className="bg-emerald-700 text-gray-100">
                             <th>#</th>
                             <th>Employee Name</th>
                             <th>Department</th>

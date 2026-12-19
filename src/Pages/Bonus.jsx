@@ -32,7 +32,7 @@ const Bonus = () => {
                                 <span className="relative left-6 top-3 bg-sky-100 p-2 mb-1 w-9"><FaGift></FaGift></span>
                                 <div className="card-body">
                                     <h2 className="text-lg font-bold">{bonus.bonus_type}</h2>
-                                    <p><span className="font-semibold">Employee ID:</span> {bonus.employee_Id}</p>
+                                    <p><span className="font-semibold">Employee ID:</span> {bonus.employee_id}</p>
                                     <p><span className="font-semibold">Amount:</span> {bonus.amount}</p>
                                     <p><span className="font-semibold">Deliver Date:</span> {bonus.bonus_month}</p>
                                 </div>

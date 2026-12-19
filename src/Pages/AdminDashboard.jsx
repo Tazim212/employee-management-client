@@ -1,8 +1,6 @@
 const AdminDashboard = () =>{
     return(
-        <div>
-            dashboard
-        </div>
+        <div></div>
     )
 }
 export default AdminDashboard;

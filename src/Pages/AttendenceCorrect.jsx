@@ -80,7 +80,7 @@ const AttendenceCorrect = () => {
             <div className="overflow-x-auto my-6 bg-gray-100">
                 <table className="table w-280 mx-auto">
                     <thead>
-                        <tr className="bg-gray-500 text-gray-100">
+                        <tr className="bg-emerald-700 text-gray-100">
                             <th>#</th>
                             <th>Employee Name</th>
                             <th>Date</th>

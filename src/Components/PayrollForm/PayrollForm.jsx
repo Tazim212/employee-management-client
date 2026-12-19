@@ -33,6 +33,7 @@ const PayrollForm = () => {
         const addPayroll = {
             employee_name: data.employee_name,
             employee_department: data.employee_department,
+            employee_designation: data.employee_designation,
             salary_month: selectedDate.toISOString().split("T")[0],
             basic_salary: Number(data.basic_salary),
             home_allowance: Number(data.home_allowance),
@@ -65,8 +66,8 @@ const PayrollForm = () => {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 py-9 px-2">
 
                         <div className="flex flex-col gap-2">
-                            <label className="label">Designation</label>
-                            <select className="select select-ghost" {...register("employee_name")}>
+                            <label className="label">Employee Name</label>
+                            <select className="select" {...register("employee_name")}>
                                 <option value="Select Employee">Select Employee</option>
                                 {
                                     employees?.map(empl => <option key={empl._id}>{empl.employee_id}- {empl.employee_name}</option>)
@@ -84,6 +85,26 @@ const PayrollForm = () => {
                                 <option value="Audit">Audit</option>
                             </select>
                         </div>
+
+                        <div className="form-control w-full space-y-1">
+                            <label className="label">Designation</label>
+                            
+                            <select defaultValue="Select Designation" className="select flex gap-1" {...register("employee_designation")}>
+                                <option disabled={true}>Select Designation</option>
+                                <option>Chief Executive</option>
+                                <option>Deputy Executive</option>
+                                <option>Director</option>
+                                <option>Deputy Director</option>
+                                <option>Program Manager</option>
+                                <option>Manager</option>
+                                <option>Junior Officer</option>
+                                <option>Senior Officer</option>
+                                <option>Assistant Manager</option>
+                                <option>Senior IT Officer</option>
+                                <option>Junior IT Officer</option>
+                            </select>
+                        </div>
+
                         <div className="flex flex-col gap-2">
                             <label className="label">Salary Month</label>
                             <DatePicker

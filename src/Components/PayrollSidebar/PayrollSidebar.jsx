@@ -1,21 +1,45 @@
-import { FaCalendarMinus, FaWallet } from "react-icons/fa";
+import { FaCalendarMinus, FaChevronDown, FaKey, FaSignOutAlt, FaUser, FaUserCircle, FaWallet } from "react-icons/fa";
 import { FaArrowTrendUp } from "react-icons/fa6";
 import { IoIosPerson, IoMdGift } from "react-icons/io";
 import { IoSettingsOutline, IoStatsChartSharp } from "react-icons/io5";
-import { PiSuitcaseSimpleFill } from "react-icons/pi";
 import { Link, Outlet, useNavigate } from "react-router";
 import Footer from "../Footer/Footer";
 import useAuth from "../../Hooks/useAuth";
 import { HiMiniSquaresPlus } from "react-icons/hi2";
 import { TbSchoolBell } from "react-icons/tb";
 import { LuCalendarDays } from "react-icons/lu";
-import { MdAccessAlarms } from "react-icons/md";
+import { useEffect, useRef, useState } from "react";
 
 const PayrollSidebar = () => {
     const { handleSignOut, loading } = useAuth()
     const navigate = useNavigate()
 
-    const signedOut = () => {
+    const [open, setOpen] = useState(false);
+    const ref = useRef(null);
+
+    // baire click korle close
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (ref.current && !ref.current.contains(e.target)) {
+                setOpen(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
+    const handleProfile = () => {
+        setOpen(false);
+        // navigate("/profile");
+    };
+
+    const handleChangePass = () => {
+        setOpen(false);
+        // navigate("/change-password");
+    };
+
+    const handleLogout = () => {
+        setOpen(false);
         handleSignOut()
             .then(() => {
                 navigate("/login")
@@ -23,9 +47,9 @@ const PayrollSidebar = () => {
             .catch(err => {
                 console.log(err.message)
             })
-    }
+    };
 
-    if(loading){
+    if (loading) {
         return <div className="flex justify-center"><span className="loading loading-spinner loading-xl py-60"></span></div>
     }
     return (
@@ -46,7 +70,42 @@ const PayrollSidebar = () => {
                             <Link to="/dashboard" className="truncate">
                                 <h2 className="text-3xl font-semibold truncate">IFT Industries Ltd.</h2>
                             </Link>
-                            <button onClick={signedOut} className="btn btn-info mr-3 shrink-0">Sign Out</button>
+                            
+                            <div className="relative pr-0 md:pr-5" ref={ref}>
+                                <button
+                                    onClick={() => setOpen((prev) => !prev)}
+                                    className="flex items-center gap-1 cursor-pointer text-xl bg-sky-300 p-2 rounded-lg"
+                                >
+                                    <FaUser />
+                                    <FaChevronDown
+                                        className={`text-xs transition-transform duration-200 ${open ? "rotate-180" : ""
+                                            }`}
+                                    />
+                                </button>
+
+                                {open && (
+                                    <div className="absolute right-0 mt-2 w-48 bg-white border rounded-lg shadow-lg z-50">
+                                        <button
+                                            onClick={handleProfile}
+                                            className="flex items-center gap-2 w-full px-4 py-2 text-left hover:bg-gray-100"
+                                        >
+                                            <FaUserCircle /> Profile
+                                        </button>
+                                        <button
+                                            onClick={handleChangePass}
+                                            className="flex items-center gap-2 w-full px-4 py-2 text-left hover:bg-gray-100"
+                                        >
+                                            <FaKey /> Change Password
+                                        </button>
+                                        <button
+                                            onClick={handleLogout}
+                                            className="flex items-center gap-2 w-full px-4 py-2 text-left text-red-500 hover:bg-gray-100"
+                                        >
+                                            <FaSignOutAlt /> Logout
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
                         </section>
                     </nav>
                     <Outlet />
@@ -55,7 +114,7 @@ const PayrollSidebar = () => {
 
                 <div className="drawer-side lg:is-drawer-close:overflow-visible z-50">
                     <label htmlFor="my-drawer-4" aria-label="close sidebar" className="drawer-overlay"></label>
-                    <div className="flex min-h-full flex-col items-start pt-2 bg-gray-300 w-64 lg:is-drawer-close:w-14 lg:is-drawer-open:w-64 transition-[width] duration-200 overflow-x-hidden">
+                    <div className="flex min-h-full flex-col items-start pt-2 bg-gray-400 w-64 lg:is-drawer-close:w-14 lg:is-drawer-open:w-64 transition-[width] duration-200 overflow-x-hidden">
                         <ul className="menu w-full grow flex-nowrap">
                             <li>
                                 <Link

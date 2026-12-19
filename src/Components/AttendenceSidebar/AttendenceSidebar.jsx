@@ -2,18 +2,43 @@ import { Link, Outlet, useNavigate } from "react-router"
 import useAuth from "../../Hooks/useAuth"
 import Footer from "../Footer/Footer"
 import { HiArrowPathRoundedSquare, HiMiniSquaresPlus } from "react-icons/hi2"
-import { FaRegClock, FaWallet } from "react-icons/fa"
+import { FaChevronDown, FaKey, FaRegClock, FaSignOutAlt, FaUser, FaUserCircle, FaWallet } from "react-icons/fa"
 import { IoCalendarOutline, IoStatsChartSharp } from "react-icons/io5"
 import { CiReceipt } from "react-icons/ci"
 import { FaCalendarDays } from "react-icons/fa6"
 import { GrBarChart } from "react-icons/gr"
 import { BiLeaf } from "react-icons/bi"
+import { useEffect, useRef, useState } from "react"
 
 const AttendenceSidebar = () => {
     const { handleSignOut } = useAuth()
     const navigate = useNavigate()
+    const [open, setOpen] = useState(false);
+    const ref = useRef(null);
 
-    const signedOut = () => {
+    // baire click korle close
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (ref.current && !ref.current.contains(e.target)) {
+                setOpen(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
+    const handleProfile = () => {
+        setOpen(false);
+        // navigate("/profile");
+    };
+
+    const handleChangePass = () => {
+        setOpen(false);
+        // navigate("/change-password");
+    };
+
+    const handleLogout = () => {
+        setOpen(false);
         handleSignOut()
             .then(() => {
                 navigate("/login")
@@ -21,11 +46,11 @@ const AttendenceSidebar = () => {
             .catch(err => {
                 console.log(err.message)
             })
-    }
+    };
+
     return (
         <div>
             <div className="drawer lg:drawer-open">
-                {/* 'inline' ক্লাসটি সরিয়ে দেওয়া হয়েছে */}
                 <input id="my-drawer-4" type="checkbox" className="drawer-toggle" />
 
                 <div className="drawer-content flex flex-col">
@@ -39,7 +64,41 @@ const AttendenceSidebar = () => {
                         </label>
                         <section className="flex justify-between items-center flex-1">
                             <Link to="/dashboard"><h2 className="text-3xl font-semibold">IFT Industries Ltd.</h2></Link>
-                            <button onClick={signedOut} className="btn btn-info mr-3">Sign Out</button>
+                            <div className="relative pr-0 md:pr-5" ref={ref}>
+                                <button
+                                    onClick={() => setOpen((prev) => !prev)}
+                                    className="flex items-center gap-1 cursor-pointer text-xl bg-sky-300 p-2 rounded-lg"
+                                >
+                                    <FaUser />
+                                    <FaChevronDown
+                                        className={`text-xs transition-transform duration-200 ${open ? "rotate-180" : ""
+                                            }`}
+                                    />
+                                </button>
+
+                                {open && (
+                                    <div className="absolute right-0 mt-2 w-48 bg-white border rounded-lg shadow-lg z-50">
+                                        <button
+                                            onClick={handleProfile}
+                                            className="flex items-center gap-2 w-full px-4 py-2 text-left hover:bg-gray-100"
+                                        >
+                                            <FaUserCircle /> Profile
+                                        </button>
+                                        <button
+                                            onClick={handleChangePass}
+                                            className="flex items-center gap-2 w-full px-4 py-2 text-left hover:bg-gray-100"
+                                        >
+                                            <FaKey /> Change Password
+                                        </button>
+                                        <button
+                                            onClick={handleLogout}
+                                            className="flex items-center gap-2 w-full px-4 py-2 text-left text-red-500 hover:bg-gray-100"
+                                        >
+                                            <FaSignOutAlt /> Logout
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
                         </section>
                     </nav>
                     <Outlet />
@@ -51,7 +110,7 @@ const AttendenceSidebar = () => {
                     <label htmlFor="my-drawer-4" aria-label="close sidebar" className="drawer-overlay"></label>
 
                     {/* পরিবর্তন: মোবাইলে w-64 ফিক্সড থাকবে, শুধু lg স্ক্রিনে w-14 এবং w-64 টগল হবে */}
-                    <div className="flex min-h-full flex-col items-start pt-2 bg-gray-300 w-64 lg:is-drawer-close:w-14 lg:is-drawer-open:w-64 transition-all duration-200">
+                    <div className="flex min-h-full flex-col items-start pt-2 bg-gray-400 w-64 lg:is-drawer-close:w-14 lg:is-drawer-open:w-64 transition-all duration-200">
                         <ul className="menu w-full grow gap-1">
                             <li>
                                 <Link to="/dashboard/module_attendence" className="lg:is-drawer-close:tooltip lg:is-drawer-close:tooltip-right" data-tip="Attendance Dashboard">

@@ -1,7 +1,7 @@
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
-import { useEffect, useRef } from "react";
-import { FaCcAmazonPay } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
+import { FaCcAmazonPay, FaChevronDown, FaKey, FaSignOutAlt, FaUser, FaUserCircle } from "react-icons/fa";
 import { FaPersonCircleCheck } from "react-icons/fa6";
 import { MdBrandingWatermark } from "react-icons/md";
 import { RiAdminFill } from "react-icons/ri";
@@ -17,7 +17,32 @@ const DashboardModule = () => {
     const { handleSignOut } = useAuth()
     const navigate = useNavigate()
 
-    const signedOut = () => {
+    const [open, setOpen] = useState(false);
+    const ref = useRef(null);
+
+    // baire click korle close
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (ref.current && !ref.current.contains(e.target)) {
+                setOpen(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
+    const handleProfile = () => {
+        setOpen(false);
+        // navigate("/profile");
+    };
+
+    const handleChangePass = () => {
+        setOpen(false);
+        // navigate("/change-password");
+    };
+
+    const handleLogout = () => {
+        setOpen(false);
         handleSignOut()
             .then(() => {
                 navigate("/login")
@@ -26,6 +51,7 @@ const DashboardModule = () => {
                 console.log(err.message)
             })
     }
+
     useEffect(() => {
         const split = new SplitText(textRef.current, {
             type: "chars, words",
@@ -45,12 +71,44 @@ const DashboardModule = () => {
 
     return (
         <div>
-            <div className="navbar bg-gray-300 px-3 shadow-sm">
-                <div className="flex-1">
+            <div className="navbar bg-gray-300 px-3 flex justify-between shadow-sm">
+                <div>
                     <Link to="/dashboard"><h2 className="text-3xl font-semibold">IFT Industries Ltd.</h2></Link>
                 </div>
-                <div className="flex-none">
-                    <button onClick={signedOut} className="btn btn-info mr-3">Sign Out</button>
+                <div className="relative pr-0 md:pr-5" ref={ref}>
+                    <button
+                        onClick={() => setOpen((prev) => !prev)}
+                        className="flex items-center gap-1 cursor-pointer text-xl bg-sky-300 p-2 rounded-lg"
+                    >
+                        <FaUser />
+                        <FaChevronDown
+                            className={`text-xs transition-transform duration-200 ${open ? "rotate-180" : ""
+                                }`}
+                        />
+                    </button>
+
+                    {open && (
+                        <div className="absolute right-0 mt-2 w-48 bg-white border rounded-lg shadow-lg z-50">
+                            <button
+                                onClick={handleProfile}
+                                className="flex items-center gap-2 w-full px-4 py-2 text-left hover:bg-gray-100"
+                            >
+                                <FaUserCircle /> Profile
+                            </button>
+                            <button
+                                onClick={handleChangePass}
+                                className="flex items-center gap-2 w-full px-4 py-2 text-left hover:bg-gray-100"
+                            >
+                                <FaKey /> Change Password
+                            </button>
+                            <button
+                                onClick={handleLogout}
+                                className="flex items-center gap-2 w-full px-4 py-2 text-left text-red-500 hover:bg-gray-100"
+                            >
+                                <FaSignOutAlt /> Logout
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
 

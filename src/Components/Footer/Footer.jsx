@@ -1,6 +1,6 @@
 const Footer = () => {
     return (
-        <footer className="footer footer-horizontal footer-center bg-gray-500 text-white p-10 mt-6 max-w-292.5 mx-auto">
+        <footer className="footer footer-horizontal footer-center bg-gray-400 text-white p-10 mt-6 max-w-285 mx-auto">
             <aside>
                 <svg
                     width="50"

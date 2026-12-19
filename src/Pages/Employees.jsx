@@ -117,6 +117,7 @@ const Employees = () => {
                     </tbody>
                 </table>
             </div>
+            
             <div className="flex gap-2 justify-center mt-4">
                 <button onClick={() => setPage(1)} className="btn">
                     <IoIosArrowBack />

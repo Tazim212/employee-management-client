@@ -19,7 +19,6 @@ import Promotion from "../../Pages/Promotion"
 import PromotionForm from "../PromotionForm/PromotionForm"
 import PayrollSidebar from "../PayrollSidebar/PayrollSidebar"
 import PayrollDashboard from "../../Pages/PayrollDashboard"
-import AdminSidebar from "../AdminSidebar/AdminSidebar"
 import AdminDashboard from "../../Pages/AdminDashboard"
 import MonthlyPayroll from "../../Pages/MonthlyPayroll"
 import AttendenceSidebar from "../AttendenceSidebar/AttendenceSidebar"
@@ -42,6 +41,8 @@ import Bonus from "../../Pages/Bonus"
 import BonusForm from "../Bonusform/BonusForm"
 import PayrollProcess from "../../Pages/PayrollProcess"
 import PayrollHistory from "../../Pages/PayrollHistory"
+import AttendenceReports from "../../Pages/AttendenceReports"
+import AdminSidebar from "../AdminSidebar/AdminSidebar"
 
 const DashboardRouter = createBrowserRouter(
     [
@@ -222,6 +223,10 @@ const DashboardRouter = createBrowserRouter(
                         {
                             path: "/dashboard/module_attendence/att_correct",
                             Component: AttendenceCorrect
+                        },
+                        {
+                            path: "/dashboard/module_attendence/att_report",
+                            Component: AttendenceReports
                         },
                     ]
                 }

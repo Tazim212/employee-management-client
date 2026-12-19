@@ -57,8 +57,7 @@ const PayrollProcess = () => {
     return (
         <div className="p-5 space-y-6 bg-base-200 min-h-screen">
 
-            {/* Header */}
-            <div>
+            <div className="bg-gray-200 p-3 rounded-2xl">
                 <h1 className="text-2xl font-bold">Payroll Processing</h1>
                 <p className="text-sm text-base-content/60">
                     Manage employee salaries and monthly payroll.
@@ -68,7 +67,7 @@ const PayrollProcess = () => {
             {/* Summary */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-                <div className="stat bg-base-100 shadow rounded-xl">
+                <div className="stat shadow bg-gray-200 rounded-xl transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105">
                     <div className="stat-title">Total Employees</div>
                     <div className="stat-value text-primary">
                         {payrolls.length}
@@ -76,7 +75,7 @@ const PayrollProcess = () => {
                     <div className="stat-desc">Payroll employees</div>
                 </div>
 
-                <div className="stat bg-base-100 shadow rounded-xl">
+                <div className="stat shadow bg-gray-200 rounded-xl transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105">
                     <div className="stat-title">Total Payroll</div>
                     <div className="stat-value text-success text-2xl">
                         ৳{totalSalary.toLocaleString()}
@@ -84,7 +83,7 @@ const PayrollProcess = () => {
                     <div className="stat-desc">Net payable amount</div>
                 </div>
 
-                <div className="stat bg-base-100 shadow rounded-xl">
+                <div className="stat shadow bg-gray-200 rounded-xl transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105">
                     <div className="stat-title">Pending Payroll</div>
                     <div className="stat-value text-warning">
                         {payrolls.filter(p => p.status === "pending").length}
@@ -142,7 +141,7 @@ const PayrollProcess = () => {
                     <div className="overflow-x-auto">
                         <table className="table table-zebra">
                             <thead>
-                                <tr>
+                                <tr className="bg-emerald-700 text-gray-100">
                                     <th>Employee</th>
                                     <th>Department</th>
                                     <th>Basic Salary</th>

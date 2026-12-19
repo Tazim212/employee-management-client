@@ -4,35 +4,36 @@ import useAxiosSecure from "../Hooks/useAxiosSecure";
 import { useEffect, useRef, useState } from "react";
 import { FaEdit, FaPenAlt } from "react-icons/fa";
 import { TbCoinTaka } from "react-icons/tb";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
 const Payroll = () => {
     const axiosSecure = useAxiosSecure()
     const modalRef = useRef()
     const [payDetails, setPayDetails] = useState([])
-    const [employees, setEmployees] = useState([])
     const [stat, setStat] = useState([])
-
-    useEffect(() => {
-        axiosSecure.get('/employees')
-            .then(res => {
-                setEmployees(res.data)
-            })
-    }, [])
+    const [statLoading, setStatLoading] = useState(true);
+    const [page, setPage] = useState(1)
 
     const { data: payrolls = [] } = useQuery({
-        queryKey: ["payroll"],
+        queryKey: ["payroll", page],
         queryFn: async () => {
-            const res = await axiosSecure.get("/empl_payroll")
+            const res = await axiosSecure.get(`/empl_payroll?page=${page}&limit=5`)
             return res.data
         }
     })
+
+    const empPayroll = payrolls.payroll || []
+    const TotalPages = payrolls.TotalPages || 1
 
     useEffect(() => {
         axiosSecure.get("/payroll_stat")
             .then(res => {
                 setStat(res.data)
             })
-    }, [])
+            .finally(() => {
+                setStatLoading(false)
+            })
+    }, [statLoading])
 
     const handleOpenModal = (id) => {
         modalRef.current.showModal()
@@ -46,12 +47,14 @@ const Payroll = () => {
         return new Intl.NumberFormat("en", {
             notation: "compact",
             compactDisplay: "short",
-        }).format(number);
+        }).format(number ?? 0);
     };
 
     const totalPaySum = payDetails.meal_allowance + payDetails.basic_salary + payDetails.home_allowance + payDetails.tour_allowance
 
     const totalDeduction = payDetails.health_insurance + payDetails.income_tax
+
+    // ------------ stat er progress wise calculation -------------
 
     return (
         <div>
@@ -63,13 +66,14 @@ const Payroll = () => {
                 <Link to="/dashboard/module_payroll/payroll_form"><button className="btn btn-soft btn-warning">Add Employee Payroll</button></Link>
             </div>
 
+
             <div className="my-3 space-x-9">
                 <div className="stats shadow">
                     <div className="stat">
                         <div className="stat-title text-xl font-bold">Total Payroll Cost</div>
                         <div className="stat-value font-bold flex items-center gap-1"><span><TbCoinTaka /></span> {formatNumber(stat[0]?.total[0]?.total)}</div>
                         <div className="stat-desc pb-1 text-black">21% more than last month</div>
-                        <progress className="progress w-56" value="70" max="100"></progress>
+                        <progress className="progress w-56" value="80" max="100"></progress>
                     </div>
                 </div>
                 <div className="stats shadow">
@@ -101,7 +105,7 @@ const Payroll = () => {
             <div className="overflow-x-auto mt-3">
                 <table className="table w-280 mx-auto">
                     <thead>
-                        <tr className="bg-gray-500 text-gray-100">
+                        <tr className="bg-emerald-700 text-gray-100">
                             <th>#</th>
                             <th>Employee Name</th>
                             <th>Department</th>
@@ -116,9 +120,9 @@ const Payroll = () => {
                     </thead>
                     <tbody>
                         {
-                            payrolls.map((payroll, i) =>
+                            empPayroll.map((payroll, i) =>
                                 <tr key={payroll._id}>
-                                    <td>{i + 1}</td>
+                                    <td>{(page - 1) * 5 + i + 1}</td>
                                     <td>{payroll.employee_name}</td>
                                     <td>{payroll.employee_department}</td>
                                     <td>0</td>
@@ -139,6 +143,40 @@ const Payroll = () => {
 
                     </tbody>
                 </table>
+
+                <div className="flex gap-2 justify-center mt-4">
+                    <button onClick={() => setPage(1)} className="btn">
+                        <IoIosArrowBack />
+                    </button>
+                    <button
+                        className="btn"
+                        onClick={() => setPage((p) => p - 1)}
+                        disabled={page === 1}
+                    >
+                        Prev
+                    </button>
+
+                    {[...Array(TotalPages).keys()].map((n) => (
+                        <button
+                            key={n}
+                            className={`btn ${page === n + 1 ? "btn-primary" : ""}`}
+                            onClick={() => setPage(n + 1)}
+                        >
+                            {n + 1}
+                        </button>
+                    ))}
+
+                    <button
+                        className="btn"
+                        onClick={() => setPage((p) => p + 1)}
+                        disabled={page === TotalPages}
+                    >
+                        Next
+                    </button>
+                    <button onClick={() => setPage(TotalPages)} className="btn">
+                        <IoIosArrowForward />
+                    </button>
+                </div>
             </div>
 
             <dialog id="my_modal_3" ref={modalRef} className="modal">

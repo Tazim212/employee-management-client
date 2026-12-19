@@ -175,7 +175,7 @@ const Overtime = () => {
                 </div>
                 <table className="table max-w-280 mx-4">
                     <thead>
-                        <tr className="bg-gray-500 text-gray-100">
+                        <tr className="bg-emerald-700 text-gray-100">
                             <th>Employee ID</th>
                             <th>Employee Name</th>
                             <th>Date</th>
